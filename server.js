@@ -17,6 +17,7 @@ const satelliteRoutes = require('./routes/satellite');
 const claimsRoutes = require('./routes/claims');
 const decisionSupportRoutes = require('./routes/decision-support');
 const fraAtlasRoutes = require('./routes/fra-atlas');
+const chatAssistantRoutes = require('./routes/chat-assistant');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -88,6 +89,7 @@ app.use('/api/satellite', satelliteRoutes);
 app.use('/api/claims', claimsRoutes);
 app.use('/api/decision-support', decisionSupportRoutes);
 app.use('/api/fra-atlas', fraAtlasRoutes);
+app.use('/api/chat', chatAssistantRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -127,10 +129,21 @@ app.use('*', (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`🚀 FRA Atlas Server running on port ${PORT}`);
-  console.log(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`📊 Dashboard: http://localhost:${PORT}`);
-});
+const startServer = (port) => {
+  app.listen(port, () => {
+    console.log(`🚀 FRA Atlas Server running on port ${port}`);
+    console.log(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
+    console.log(`📊 Dashboard: http://localhost:${port}`);
+  }).on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.warn(`⚠️ Port ${port} is already in use, trying ${port + 1}...`);
+      startServer(port + 1); // Try the next port
+    } else {
+      console.error('Server error:', err);
+    }
+  });
+};
+
+startServer(PORT);
 
 module.exports = app;

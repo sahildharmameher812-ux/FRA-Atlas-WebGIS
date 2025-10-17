@@ -38,6 +38,7 @@ import {
   Home,
   Water,
   Refresh,
+  Nature,
 } from '@mui/icons-material';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
@@ -372,6 +373,12 @@ const WebGISMaps = () => {
       tileUrl: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
       attribution: 'Map data: © OpenStreetMap contributors, SRTM | Map style: © OpenTopoMap (CC-BY-SA)',
     },
+    {
+      name: '3D DETAILED VIEW',
+      icon: <Nature />,
+      tileUrl: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+      attribution: '© Google Maps - High-Res Satellite with Labels | Shows Buildings, Trees, Ponds, Lakes & Terrain',
+    },
   ];
 
   return (
@@ -529,12 +536,20 @@ const WebGISMaps = () => {
             key={`${selectedState}-${selectedDistrict}-${mapType}`}
             center={mapCenter}
             zoom={mapZoom}
+            maxZoom={22}
+            minZoom={3}
             style={{ height: '100%', width: '100%' }}
             ref={mapRef}
+            scrollWheelZoom={true}
+            doubleClickZoom={true}
+            zoomControl={true}
           >
             <TileLayer
               attribution={mapConfigs[mapType].attribution}
               url={mapConfigs[mapType].tileUrl}
+              maxZoom={22}
+              maxNativeZoom={mapType === 3 ? 22 : 19}
+              minZoom={3}
             />
             
             {/* Render markers based on active layers */}

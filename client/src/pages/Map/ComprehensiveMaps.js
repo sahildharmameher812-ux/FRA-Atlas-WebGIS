@@ -201,6 +201,11 @@ const ComprehensiveMaps = () => {
             url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
             attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="http://viewfinderpanoramas.org">SRTM</a> | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
           };
+        case 'detailed':
+          return {
+            url: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+            attribution: '&copy; Google Maps - Hybrid Satellite View with Labels'
+          };
         default:
           return {
             url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -475,6 +480,74 @@ const ComprehensiveMaps = () => {
     </Box>
   );
 
+  // Detailed 3D Satellite View Component - High-Resolution Google Maps
+  const DetailedSatelliteView = () => (
+    <Box sx={{ display: 'flex', height: '100%', gap: 1 }}>
+      <Box sx={{ flex: 1, p: 1 }}>
+        <Card elevation={0} sx={{ height: '100%', borderRadius: 4, overflow: 'hidden' }}>
+          {loading ? (
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+              <CircularProgress size={60} sx={{ color: colors.info }} />
+            </Box>
+          ) : error ? (
+            <Alert severity="error" sx={{ m: 2 }}>{error}</Alert>
+          ) : (
+            <InteractiveMap mapType="detailed" />
+          )}
+        </Card>
+      </Box>
+      
+      <Box sx={{ width: 320, flexShrink: 0, p: 1 }}>
+        <Card elevation={0} sx={{ p: 3, height: '100%', borderRadius: 4, overflow: 'auto' }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: colors.navy, mb: 3 }}>
+            🏞️ Detailed View Features
+          </Typography>
+
+          <Alert severity="info" sx={{ mb: 2 }}>
+            <Typography variant="caption">
+              High-resolution satellite imagery showing buildings, trees, ponds, lakes, and terrain details
+            </Typography>
+          </Alert>
+
+          <Typography variant="subtitle2" sx={{ fontWeight: 600, color: colors.navy, mb: 2 }}>
+            Visible Features:
+          </Typography>
+          
+          {[
+            { icon: '🏠', label: 'Buildings & Structures', color: colors.info },
+            { icon: '🌳', label: 'Trees & Vegetation', color: colors.primaryGreen },
+            { icon: '💧', label: 'Ponds & Water Bodies', color: colors.secondaryBlue },
+            { icon: '🛣️', label: 'Roads & Pathways', color: colors.navy },
+            { icon: '🌾', label: 'Agricultural Fields', color: colors.warning },
+            { icon: '🏔️', label: 'Terrain & Elevation', color: colors.saffron }
+          ].map((feature, index) => (
+            <Box key={index} sx={{ 
+              mb: 2, 
+              p: 2, 
+              borderRadius: 2, 
+              bgcolor: `${feature.color}10`,
+              border: `1px solid ${feature.color}30`,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.5
+            }}>
+              <Typography variant="h6">{feature.icon}</Typography>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: colors.navy }}>
+                {feature.label}
+              </Typography>
+            </Box>
+          ))}
+
+          <Divider sx={{ my: 2 }} />
+
+          <Typography variant="caption" sx={{ color: colors.navy, display: 'block', mb: 1 }}>
+            💡 Tip: Zoom in (15x-22x) to see incredible detail including individual buildings, small ponds, and vegetation
+          </Typography>
+        </Card>
+      </Box>
+    </Box>
+  );
+
   return (
     <Box sx={{ 
       height: '100vh',
@@ -643,6 +716,7 @@ const ComprehensiveMaps = () => {
             expanded={activeTab === 2} 
             onChange={(e, expanded) => expanded && setActiveTab(2)}
             sx={{ 
+              mb: 2,
               borderRadius: 3, 
               border: `2px solid ${colors.saffron}30`,
               boxShadow: 3,
@@ -676,6 +750,48 @@ const ComprehensiveMaps = () => {
             <AccordionDetails sx={{ p: 0 }}>
               <Box sx={{ height: 'calc(100vh - 280px)', position: 'relative' }}>
                 <FRAClaims />
+              </Box>
+            </AccordionDetails>
+          </Accordion>
+
+          {/* Detailed 3D Satellite View Accordion */}
+          <Accordion 
+            expanded={activeTab === 3} 
+            onChange={(e, expanded) => expanded && setActiveTab(3)}
+            sx={{ 
+              borderRadius: 3, 
+              border: `2px solid ${colors.info}30`,
+              boxShadow: 3,
+              '&:before': { display: 'none' }
+            }}
+          >
+            <AccordionSummary 
+              expandIcon={<ExpandMore />} 
+              sx={{ 
+                bgcolor: `${colors.info}10`,
+                borderRadius: '12px 12px 0 0',
+                minHeight: 80,
+                '& .MuiAccordionSummary-content': {
+                  alignItems: 'center',
+                  gap: 2
+                }
+              }}
+            >
+              <Avatar sx={{ bgcolor: colors.info, width: 48, height: 48 }}>
+                <Nature sx={{ fontSize: 28 }} />
+              </Avatar>
+              <Box>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: colors.navy }}>
+                  🏞️ 3D Detailed Satellite View
+                </Typography>
+                <Typography variant="body2" sx={{ color: colors.navy, opacity: 0.7 }}>
+                  High-resolution imagery showing buildings, trees, ponds, lakes & terrain
+                </Typography>
+              </Box>
+            </AccordionSummary>
+            <AccordionDetails sx={{ p: 0 }}>
+              <Box sx={{ height: 'calc(100vh - 280px)', position: 'relative' }}>
+                <DetailedSatelliteView />
               </Box>
             </AccordionDetails>
           </Accordion>

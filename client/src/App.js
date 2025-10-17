@@ -19,6 +19,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/Auth/ProtectedRoute';
+import ChatWidget from './components/ChatAssistant/ChatWidget';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -155,6 +156,9 @@ const AppLayout = () => {
       
       {/* Footer */}
       <Footer />
+      
+      {/* Chat Assistant Widget - Available on all pages */}
+      <ChatWidget />
     </Box>
   );
 };

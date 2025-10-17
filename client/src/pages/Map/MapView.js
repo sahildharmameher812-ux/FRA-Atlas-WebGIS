@@ -722,6 +722,33 @@ const MapView = () => {
                     attribution='Map data: &copy; OpenTopoMap'
                   />
                 </LayersControl.BaseLayer>
+                
+                <LayersControl.BaseLayer name="🏞️ 3D Detailed View">
+                  <TileLayer
+                    url="https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
+                    attribution="&copy; Google Maps - Hybrid View"
+                    maxZoom={22}
+                    subdomains={['mt0', 'mt1', 'mt2', 'mt3']}
+                  />
+                </LayersControl.BaseLayer>
+                
+                <LayersControl.BaseLayer name="🌳 High-Res Satellite">
+                  <TileLayer
+                    url="https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}"
+                    attribution="&copy; Google Maps - Satellite"
+                    maxZoom={22}
+                    subdomains={['mt0', 'mt1', 'mt2', 'mt3']}
+                  />
+                </LayersControl.BaseLayer>
+                
+                <LayersControl.BaseLayer name="🗺️ Detailed Terrain">
+                  <TileLayer
+                    url="https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}"
+                    attribution="&copy; Google Maps - Terrain"
+                    maxZoom={22}
+                    subdomains={['mt0', 'mt1', 'mt2', 'mt3']}
+                  />
+                </LayersControl.BaseLayer>
 
                 {/* Overlay Layers */}
                 {layerVisibility.tribalLand && (
